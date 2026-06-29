@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How should I plan 10 days in China? | Lived in China</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+          serif: ['Fraunces', 'Georgia', 'serif'],
+        },
+        colors: {
+          warm: {
+            50: '#F7F1E8', 100: '#FFF9F1', 200: '#E6D8C8', 300: '#C8B7A5', 400: '#9A7B66',
+            500: '#9A7B66', 600: '#6F5A4A', 700: '#3E3129', 800: '#3E3129', 900: '#352A24',
+          }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root {
+    --ivory: #F7F1E8;
+    --coffee: #352A24;
+    --umber: #3E3129;
+    --brown: #6F5A4A;
+    --taupe: #9A7B66;
+    --cream: #FFF9F1;
+    --sand: #E6D8C8;
+    --sage: #8A8F65;
+    --honey: #C89B5C;
+    --burnt-honey: #A8753E;
+  }
+  body { color: var(--brown); background: var(--ivory); }
+  h1, h2 { font-family: 'Fraunces', Georgia, serif; color: var(--umber); }
+  html { scroll-behavior: smooth; }
+  body { font-feature-settings: 'ss01', 'ss02', 'cv01', 'cv02'; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease-out, transform 0.9s ease-out; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .nav-link { position: relative; }
+  .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: currentColor; transition: width 0.3s ease; }
+  .nav-link:hover::after { width: 100%; }
+  #nav .site-logo { font-size: clamp(1.5rem, 1.15rem + 0.9vw, 1.75rem); font-weight: 600; line-height: 1; white-space: nowrap; }
+  #nav .nav-link, #mobile-menu a { font-size: 15.5px; line-height: 1.35; }
+  #nav .nav-cta { font-size: 15.5px; line-height: 1.35; }
+  #nav .lang-switch button, #nav .lang-switch span { font-size: 14.5px; line-height: 1.2; }
+  main > section:first-child h1.font-serif { font-size: clamp(2.75rem, 1.9rem + 3vw, 4.5rem); line-height: 0.98; }
+  main > section:first-child p { font-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem); line-height: 1.65; }
+  section h2 { font-size: clamp(2.125rem, 1.55rem + 1.8vw, 3.5rem); line-height: 1.05; }
+  section h3 { font-size: clamp(1.25rem, 1.05rem + 0.45vw, 1.55rem); line-height: 1.25; }
+  section p, section li { font-size: max(15.5px, 0.96rem); }
+  a[class*="px-8"], a[class*="px-6"], button { font-size: max(15px, 0.94rem); }
+  .card-group h3 { font-size: clamp(1.25rem, 1rem + 0.45vw, 1.45rem); }
+  .card-group p, .card-group span { font-size: max(15px, 0.94rem); }
+  @media (max-width: 767px) {
+    #nav .site-logo { font-size: 1.45rem; }
+    main > section:first-child h1.font-serif { font-size: clamp(2.75rem, 2.35rem + 2vw, 3.5rem); }
+    section h2 { font-size: clamp(2.125rem, 1.8rem + 1.5vw, 2.625rem); }
+  }
+</style>
+</head><body class="bg-warm-50 text-warm-600 font-sans font-light antialiased">
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 bg-warm-900/90 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-5">
+    <a href="index.html" class="site-logo font-serif text-warm-50 hover:text-[#C89B5C]/80 transition-colors">
+      Lived in China
+    </a>
+
+    <div class="hidden lg:flex items-center gap-7 xl:gap-8 text-warm-50/80">
+      <a href="local-china-day.html" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navLocalDays">Local Days</a>
+      <a href="private-custom-trips.html" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navTrips">Trips</a>
+      <a href="heritage-craft.html" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navCrafts">Crafts</a>
+      <a href="hiking-nature.html" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navNature">Nature</a>
+      <a href="family-kids.html" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navFamilies">Families</a>
+      <a href="index.html#cities" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navCities">Cities</a>
+      <a href="travel-questions.html" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navTravelQuestions">Travel Questions</a>
+    </div>
+
+    <div class="hidden sm:flex items-center gap-4">
+      <div class="lang-switch flex items-center gap-2 text-sm text-warm-50/55" aria-label="Language switcher">
+        <button type="button" data-lang="en" data-i18n="langEnglish" class="hover:text-[#C89B5C] transition-colors">EN</button>
+        <span class="text-warm-50/25">|</span>
+        <button type="button" data-lang="zh" data-i18n="langChinese" class="hover:text-[#C89B5C] transition-colors">中文</button>
+      </div>
+      <a href="index.html#contact" class="nav-cta inline-block px-6 py-2 border border-[#C89B5C] text-warm-50 tracking-normal hover:bg-[#C89B5C]/10 transition-colors duration-500" data-i18n="planMyTrip">Plan My Trip</a>
+    </div>
+
+    <button id="menu-btn" class="lg:hidden text-warm-50 p-2" aria-label="Open menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+        <path id="menu-icon-close" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 6l12 12M18 6L6 18" class="hidden"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden lg:hidden bg-warm-900/95 backdrop-blur-sm border-t border-white/10">
+    <div class="px-6 py-4 flex flex-col gap-4 text-warm-50/70">
+      <a href="local-china-day.html" class="hover:text-[#C89B5C] transition-colors" data-i18n="navLocalDays">Local Days</a>
+      <a href="private-custom-trips.html" class="hover:text-[#C89B5C] transition-colors" data-i18n="navTrips">Trips</a>
+      <a href="heritage-craft.html" class="hover:text-[#C89B5C] transition-colors" data-i18n="navCrafts">Crafts</a>
+      <a href="hiking-nature.html" class="hover:text-[#C89B5C] transition-colors" data-i18n="navNature">Nature</a>
+      <a href="family-kids.html" class="hover:text-[#C89B5C] transition-colors" data-i18n="navFamilies">Families</a>
+      <a href="index.html#cities" class="hover:text-[#C89B5C] transition-colors" data-i18n="navCities">Cities</a>
+      <a href="travel-questions.html" class="hover:text-[#C89B5C] transition-colors" data-i18n="navTravelQuestions">Travel Questions</a>
+      <div class="lang-switch flex items-center gap-2 pt-2 text-sm text-warm-50/55" aria-label="Language switcher">
+        <button type="button" data-lang="en" data-i18n="langEnglish" class="hover:text-[#C89B5C] transition-colors">EN</button>
+        <span class="text-warm-50/25">|</span>
+        <button type="button" data-lang="zh" data-i18n="langChinese" class="hover:text-[#C89B5C] transition-colors">中文</button>
+      </div>
+      <a href="index.html#contact" class="inline-block mt-2 px-6 py-2 border border-[#C89B5C] text-warm-50 text-center hover:bg-[#C89B5C]/10 transition-colors" data-i18n="planMyTrip">Plan My Trip</a>
+    </div>
+  </div>
+</nav><main>
+  <section class="relative pt-32 pb-16 md:pt-40 md:pb-24 px-6 overflow-hidden bg-warm-900">
+    <div class="absolute inset-0 bg-gradient-to-r from-warm-900 via-warm-900/95 to-warm-800"></div>
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <a href="travel-questions.html" class="inline-block text-warm-50/50 hover:text-[#C89B5C] text-sm tracking-normal mb-8">Back to Travel Questions</a>
+      <p class="text-warm-50/45 text-sm tracking-normal mb-5">Private Custom Trips</p>
+      <h1 class="font-serif text-warm-50 text-4xl md:text-6xl font-semibold tracking-normal leading-[1.02] mb-6">How should I plan 10 days in China?</h1>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-6 py-16 md:py-20">
+    <div class="reveal bg-warm-100 rounded-2xl shadow-sm p-8 md:p-12 mb-8">
+      <p class="text-xs text-warm-400 tracking-wider mb-4">Short Answer</p>
+      <p class="text-warm-700 text-lg md:text-xl font-light leading-relaxed">A good 10-day China route usually works best with two or three bases, not a new city every night.</p>
+    </div>
+
+    <div class="reveal bg-warm-100 rounded-2xl shadow-sm p-8 md:p-12">
+      <p class="text-xs text-warm-400 tracking-wider mb-4">Practical Notes</p>
+      <ul class="space-y-3 text-warm-600 text-base font-light leading-relaxed list-disc pl-5">
+          <li>Choose one major arrival city and one clear ending city.</li>
+          <li>Balance famous sights with slower local days.</li>
+          <li>Use trains or flights only where they truly save time.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-warm-100 border-t border-warm-200 px-6 py-16 md:py-20 text-center">
+    <div class="reveal max-w-2xl mx-auto">
+      <p class="text-warm-500 text-sm tracking-normal mb-4">Get a Free Route Check</p>
+      <h2 class="text-3xl md:text-5xl font-light tracking-wide mb-5">Want a second look at your route?</h2>
+      <p class="text-warm-500 text-lg font-light leading-relaxed mb-8">Send your rough plan and we will help you spot timing, transport, and pacing issues before you book.</p>
+      <a href="index.html#contact" class="inline-block px-8 py-3 bg-[#8A8F65] text-[#F7F1E8] text-sm tracking-normal rounded-lg hover:bg-[#A8753E] transition-colors duration-500">Get a Free Route Check</a>
+    </div>
+  </section>
+</main><footer class="border-t border-warm-200 py-12 text-center">
+  <p class="text-sm text-warm-400 tracking-wide">Lived in China</p>
+  <p class="text-xs text-warm-400/60 tracking-wider mt-2">Private &middot; Local &middot; English-friendly</p>
+</footer>
+<script>
+(function() {
+  var menuBtn = document.getElementById('menu-btn');
+  var mobileMenu = document.getElementById('mobile-menu');
+  var iconOpen = document.getElementById('menu-icon-open');
+  var iconClose = document.getElementById('menu-icon-close');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+  }
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+})();
+</script>
+  <script src="site-i18n.js"></script>
+</body>
+</html>
+
+
+
+

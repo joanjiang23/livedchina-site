@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lived in China | Curated China Travel Experiences</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+          serif: ['Fraunces', 'Georgia', 'serif'],
+        },
+        colors: {
+          warm: {
+            50: '#F7F1E8',
+            100: '#FFF9F1',
+            200: '#E6D8C8',
+            300: '#C8B7A5',
+            400: '#9A7B66',
+            500: '#9A7B66',
+            600: '#6F5A4A',
+            700: '#3E3129',
+            800: '#3E3129',
+            900: '#352A24',
+          }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root {
+    --ivory: #F7F1E8;
+    --coffee: #352A24;
+    --umber: #3E3129;
+    --brown: #6F5A4A;
+    --taupe: #9A7B66;
+    --cream: #FFF9F1;
+    --sand: #E6D8C8;
+    --sage: #8A8F65;
+    --honey: #C89B5C;
+    --burnt-honey: #A8753E;
+  }
+  body { color: var(--brown); background: var(--ivory); }
+  h1, h2 { font-family: 'Fraunces', Georgia, serif; color: var(--umber); }
+  html { scroll-behavior: smooth; }
+  body { font-feature-settings: 'ss01', 'ss02', 'cv01', 'cv02'; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .card-img {
+    transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .card-group:hover .card-img { transform: scale(1.04); }
+
+  .hero-slide {
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+  }
+  .hero-slide.active {
+    opacity: 1;
+  }
+
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+  #nav .site-logo { font-size: clamp(1.5rem, 1.15rem + 0.9vw, 1.75rem); font-weight: 600; line-height: 1; white-space: nowrap; }
+  #nav .nav-link, #mobile-menu a { font-size: 15.5px; line-height: 1.35; }
+  #nav .nav-cta { font-size: 15.5px; line-height: 1.35; }
+  #nav .lang-switch button, #nav .lang-switch span { font-size: 14.5px; line-height: 1.2; }
+  main > section:first-child h1.font-serif { font-size: clamp(2.75rem, 1.9rem + 3vw, 4.5rem); line-height: 0.98; }
+  main > section:first-child p { font-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem); line-height: 1.65; }
+  section h2 { font-size: clamp(2.125rem, 1.55rem + 1.8vw, 3.5rem); line-height: 1.05; }
+  section h3 { font-size: clamp(1.25rem, 1.05rem + 0.45vw, 1.55rem); line-height: 1.25; }
+  section p, section li { font-size: max(15.5px, 0.96rem); }
+  a[class*="px-8"], a[class*="px-6"], button { font-size: max(15px, 0.94rem); }
+  .card-group h3 { font-size: clamp(1.25rem, 1rem + 0.45vw, 1.45rem); }
+  .card-group p, .card-group span { font-size: max(15px, 0.94rem); }
+  @media (max-width: 767px) {
+    #nav .site-logo { font-size: 1.45rem; }
+    main > section:first-child h1.font-serif { font-size: clamp(2.75rem, 2.35rem + 2vw, 3.5rem); }
+    section h2 { font-size: clamp(2.125rem, 1.8rem + 1.5vw, 2.625rem); }
+  }
+</style>
+</head>
+<body class="bg-warm-50 text-warm-600 font-sans font-light antialiased">
+
+<!-- NAVIGATION -->
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-500">
+  <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-5">
+    <a href="#" class="site-logo font-serif text-warm-50 hover:text-[#C89B5C]/80 transition-colors">
+      Lived in China
+    </a>
+
+    <div class="hidden lg:flex items-center gap-7 xl:gap-8 text-warm-50/80">
+      <a href="local-china-day.html" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navLocalDays">Local Days</a>
+      <a href="private-custom-trips.html" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navTrips">Trips</a>
+      <a href="heritage-craft.html" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navCrafts">Crafts</a>
+      <a href="hiking-nature.html" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navNature">Nature</a>
+      <a href="family-kids.html" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navFamilies">Families</a>
+      <a href="#cities" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navCities">Cities</a>
+      <a href="travel-questions.html" class="nav-link hover:text-[#C89B5C] transition-colors" data-i18n="navTravelQuestions">Travel Questions</a>
+    </div>
+
+    <div class="hidden sm:flex items-center gap-4">
+      <div class="lang-switch flex items-center gap-2 text-sm text-warm-50/55" aria-label="Language switcher">
+        <button type="button" data-lang="en" data-i18n="langEnglish" class="hover:text-[#C89B5C] transition-colors">EN</button>
+        <span class="text-warm-50/25">|</span>
+        <button type="button" data-lang="zh" data-i18n="langChinese" class="hover:text-[#C89B5C] transition-colors">中文</button>
+      </div>
+      <a href="index.html#contact" class="nav-cta inline-block px-6 py-2 border border-[#C89B5C] text-warm-50 tracking-normal hover:bg-[#C89B5C]/10 transition-colors duration-500" data-i18n="planMyTrip">Plan My Trip</a>
+    </div>
+
+    <button id="menu-btn" class="lg:hidden text-warm-50 p-2" aria-label="Open menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+        <path id="menu-icon-close" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 6l12 12M18 6L6 18" class="hidden"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden lg:hidden bg-warm-900/95 backdrop-blur-sm border-t border-white/10">
+    <div class="px-6 py-4 flex flex-col gap-4 text-warm-50/70">
+      <a href="local-china-day.html" class="hover:text-[#C89B5C] transition-colors" data-i18n="navLocalDays">Local Days</a>
+      <a href="private-custom-trips.html" class="hover:text-[#C89B5C] transition-colors" data-i18n="navTrips">Trips</a>
+      <a href="heritage-craft.html" class="hover:text-[#C89B5C] transition-colors" data-i18n="navCrafts">Crafts</a>
+      <a href="hiking-nature.html" class="hover:text-[#C89B5C] transition-colors" data-i18n="navNature">Nature</a>
+      <a href="family-kids.html" class="hover:text-[#C89B5C] transition-colors" data-i18n="navFamilies">Families</a>
+      <a href="#cities" class="hover:text-[#C89B5C] transition-colors" data-i18n="navCities">Cities</a>
+      <a href="travel-questions.html" class="hover:text-[#C89B5C] transition-colors" data-i18n="navTravelQuestions">Travel Questions</a>
+      <div class="lang-switch flex items-center gap-2 pt-2 text-sm text-warm-50/55" aria-label="Language switcher">
+        <button type="button" data-lang="en" data-i18n="langEnglish" class="hover:text-[#C89B5C] transition-colors">EN</button>
+        <span class="text-warm-50/25">|</span>
+        <button type="button" data-lang="zh" data-i18n="langChinese" class="hover:text-[#C89B5C] transition-colors">中文</button>
+      </div>
+      <a href="index.html#contact" class="inline-block mt-2 px-6 py-2 border border-[#C89B5C] text-warm-50 text-center hover:bg-[#C89B5C]/10 transition-colors" data-i18n="planMyTrip">Plan My Trip</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="relative h-screen w-full overflow-hidden">
+  <div id="hero-carousel" class="absolute inset-0">
+    <picture class="hero-slide active absolute inset-0">
+      <source media="(max-width: 767px)" srcset="hero-mobile/01.jpg">
+      <img src="images/hero-01.jpg" class="w-full h-full object-cover" alt="China experience" loading="eager">
+    </picture>
+    <picture class="hero-slide absolute inset-0">
+      <source media="(max-width: 767px)" srcset="hero-mobile/02.png">
+      <img src="images/hero-02.jpg" class="w-full h-full object-cover" alt="China experience" loading="lazy">
+    </picture>
+    <picture class="hero-slide absolute inset-0">
+      <source media="(max-width: 767px)" srcset="hero-mobile/03.jpg">
+      <img src="images/hero-03.jpg" class="w-full h-full object-cover" alt="China experience" loading="lazy">
+    </picture>
+    <picture class="hero-slide absolute inset-0">
+      <source media="(max-width: 767px)" srcset="hero-mobile/04.png">
+      <img src="images/hero-04.jpg" class="w-full h-full object-cover" alt="China experience" loading="lazy">
+    </picture>
+    <picture class="hero-slide absolute inset-0">
+      <source media="(max-width: 767px)" srcset="hero-mobile/05.png">
+      <img src="images/hero-05.jpg" class="w-full h-full object-cover" alt="China experience" loading="lazy">
+    </picture>
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-r from-warm-900/60 via-warm-900/35 to-warm-900/10 z-10"></div>
+
+  <div class="relative z-20 flex flex-col justify-center h-full px-6 md:px-12 lg:px-20 pt-20 md:pt-32 max-w-[620px]">
+    <h1 class="font-serif text-warm-50 text-5xl md:text-6xl lg:text-[80px] font-semibold tracking-normal leading-[0.98] md:leading-[0.95] max-w-2xl mb-6 md:mb-7">
+      Experience China
+    </h1>
+    <p class="font-serif text-warm-50/70 text-xl md:text-2xl lg:text-3xl font-normal tracking-normal mb-7 md:mb-8 leading-[1.2] max-w-lg">
+      Beyond the Usual Route
+    </p>
+    <p class="text-warm-50/65 text-base md:text-lg lg:text-[19px] font-light tracking-normal max-w-[560px] leading-[1.65]">
+      Private trips, local hosts, nature walks, family days, and cultural moments &mdash; designed for travelers who want to feel how China is lived.
+    </p>
+    <div class="mt-9 md:mt-10 flex flex-col sm:flex-row gap-4">
+      <a href="#contact" class="px-8 py-3 bg-[#8A8F65] text-[#F7F1E8] text-sm tracking-normal rounded-lg hover:bg-[#A8753E] transition-colors duration-500">Plan My Trip</a>
+      <a href="#categories" class="px-8 py-3 border border-[#C89B5C] text-warm-50 text-sm tracking-normal rounded-lg hover:bg-[#C89B5C]/10 transition-colors duration-500">Explore Experiences</a>
+    </div>
+    <div class="mt-14 flex flex-wrap items-center gap-4 text-warm-50/25 text-xs tracking-normal">
+      <span>Private</span>
+      <span class="w-1 h-1 rounded-full bg-white/15"></span>
+      <span>Local</span>
+      <span class="w-1 h-1 rounded-full bg-white/15"></span>
+      <span>English-friendly</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES SECTION -->
+<section id="categories" class="max-w-[1500px] mx-auto px-4 md:px-6 py-14 md:pt-20 md:pb-16">
+  <div class="reveal mb-9 md:mb-10 text-center">
+    <h2 class="text-3xl md:text-5xl font-light tracking-wide mb-4">Explore China Your Way</h2>
+    <p class="text-warm-500 text-lg font-light tracking-wider">Choose your way in.</p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 xl:gap-4">
+    <a href="local-china-day.html" class="reveal card-group group block bg-warm-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-500">
+      <div class="h-[220px] lg:h-[230px] xl:h-[250px] overflow-hidden bg-warm-100">
+        <img src="explore china your way/local china days.jpg" class="card-img w-full h-full object-cover" alt="Local China Days">
+      </div>
+      <div class="p-4 xl:p-5">
+        <h3 class="text-lg font-normal tracking-wide mb-2">Local China Days</h3>
+        <p class="text-xs text-warm-500 font-light leading-relaxed mb-3">Markets, meals, local rhythms.</p>
+        <span class="text-sm text-warm-500 tracking-wider group-hover:text-warm-700 transition-colors">Explore Local Days &rarr;</span>
+      </div>
+    </a>
+
+    <a href="private-custom-trips.html" class="reveal card-group group block bg-warm-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-500">
+      <div class="h-[220px] lg:h-[230px] xl:h-[250px] overflow-hidden bg-warm-100">
+        <img src="experiences/Hidden city walk.png" class="card-img w-full h-full object-cover" alt="Private Custom Trips">
+      </div>
+      <div class="p-4 xl:p-5">
+        <h3 class="text-lg font-normal tracking-wide mb-2">Private Custom Trips</h3>
+        <p class="text-xs text-warm-500 font-light leading-relaxed mb-3">Flexible routes and local support.</p>
+        <span class="text-sm text-warm-500 tracking-wider group-hover:text-warm-700 transition-colors">Plan My Trip &rarr;</span>
+      </div>
+    </a>
+
+    <a href="heritage-craft.html" class="reveal card-group group block bg-warm-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-500">
+      <div class="h-[220px] lg:h-[230px] xl:h-[250px] overflow-hidden bg-warm-100">
+        <img src="experiences/indigo dyeing.png" class="card-img w-full h-full object-cover" alt="Heritage & Craft">
+      </div>
+      <div class="p-4 xl:p-5">
+        <h3 class="text-lg font-normal tracking-wide mb-2">Heritage &amp; Craft</h3>
+        <p class="text-xs text-warm-500 font-light leading-relaxed mb-3">Hands-on culture and craft.</p>
+        <span class="text-sm text-warm-500 tracking-wider group-hover:text-warm-700 transition-colors">Craft Workshops &rarr;</span>
+      </div>
+    </a>
+
+    <a href="hiking-nature.html" class="reveal card-group group block bg-warm-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-500">
+      <div class="h-[220px] lg:h-[230px] xl:h-[250px] overflow-hidden bg-warm-100">
+        <img src="explore china your way/hiking & nature.jpg" class="card-img w-full h-full object-cover" alt="Hiking & Nature">
+      </div>
+      <div class="p-4 xl:p-5">
+        <h3 class="text-lg font-normal tracking-wide mb-2">Hiking &amp; Nature</h3>
+        <p class="text-xs text-warm-500 font-light leading-relaxed mb-3">Soft hiking and nature routes.</p>
+        <span class="text-sm text-warm-500 tracking-wider group-hover:text-warm-700 transition-colors">Nature Routes &rarr;</span>
+      </div>
+    </a>
+
+    <a href="family-kids.html" class="reveal card-group group block bg-warm-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-500">
+      <div class="h-[220px] lg:h-[230px] xl:h-[250px] overflow-hidden bg-warm-100">
+        <img src="explore china your way/family & kids.jpg" class="card-img w-full h-full object-cover" alt="Family & Kids">
+      </div>
+      <div class="p-4 xl:p-5">
+        <h3 class="text-lg font-normal tracking-wide mb-2">Family &amp; Kids</h3>
+        <p class="text-xs text-warm-500 font-light leading-relaxed mb-3">Comfortable family travel.</p>
+        <span class="text-sm text-warm-500 tracking-wider group-hover:text-warm-700 transition-colors">Family Trips &rarr;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CITIES SECTION -->
+<section id="cities" class="max-w-7xl mx-auto px-6 pt-12 pb-12 md:pt-16 md:pb-16">
+  <div class="reveal mb-16 text-center">
+    <h2 class="text-3xl md:text-5xl font-light tracking-wide mb-4">Where We Can Help</h2>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 xl:gap-5">
+    <div class="reveal bg-warm-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-500">
+      <div class="aspect-[16/10] overflow-hidden bg-warm-100">
+        <img src="where we can help/beijing.png" class="w-full h-full object-cover" alt="Beijing">
+      </div>
+      <div class="p-4">
+        <h3 class="font-normal tracking-wide">Beijing</h3>
+        <p class="text-xs text-warm-500 tracking-wider mt-1">Great Wall &amp; Hutongs</p>
+      </div>
+    </div>
+
+    <div class="reveal bg-warm-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-500">
+      <div class="aspect-[16/10] overflow-hidden bg-warm-100">
+        <img src="where we can help/shanghai.png" class="w-full h-full object-cover" alt="Shanghai">
+      </div>
+      <div class="p-4">
+        <h3 class="font-normal tracking-wide">Shanghai</h3>
+        <p class="text-xs text-warm-500 tracking-wider mt-1">City Life &amp; Water Towns</p>
+      </div>
+    </div>
+
+    <div class="reveal bg-warm-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-500">
+      <div class="aspect-[16/10] overflow-hidden bg-warm-100">
+        <img src="where we can help/xian.png" class="w-full h-full object-cover" alt="Xi'an">
+      </div>
+      <div class="p-4">
+        <h3 class="font-normal tracking-wide">Xi&rsquo;an</h3>
+        <p class="text-xs text-warm-500 tracking-wider mt-1">History &amp; Food</p>
+      </div>
+    </div>
+
+    <div class="reveal bg-warm-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-500">
+      <div class="aspect-[16/10] overflow-hidden bg-warm-100">
+        <img src="where we can help/chengdu.png" class="w-full h-full object-cover" alt="Chengdu">
+      </div>
+      <div class="p-4">
+        <h3 class="font-normal tracking-wide">Chengdu</h3>
+        <p class="text-xs text-warm-500 tracking-wider mt-1">Tea &amp; Slow Life</p>
+      </div>
+    </div>
+
+    <div class="reveal bg-warm-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-500">
+      <div class="aspect-[16/10] overflow-hidden bg-warm-100">
+        <img src="where we can help/chongqing.png" class="w-full h-full object-cover" alt="Chongqing">
+      </div>
+      <div class="p-4">
+        <h3 class="font-normal tracking-wide">Chongqing</h3>
+        <p class="text-xs text-warm-500 tracking-wider mt-1">Mountains &amp; Hotpot</p>
+      </div>
+    </div>
+
+    <div class="reveal bg-warm-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-500">
+      <div class="aspect-[16/10] overflow-hidden bg-warm-100">
+        <img src="where we can help/guilin.png" class="w-full h-full object-cover" alt="Guilin & Yangshuo">
+      </div>
+      <div class="p-4">
+        <h3 class="font-normal tracking-wide">Guilin &amp; Yangshuo</h3>
+        <p class="text-xs text-warm-500 tracking-wider mt-1">Rivers &amp; Karst</p>
+      </div>
+    </div>
+
+    <div class="reveal bg-warm-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-500">
+      <div class="aspect-[16/10] overflow-hidden bg-warm-100">
+        <img src="where we can help/zhangjiajie.png" class="w-full h-full object-cover" alt="Zhangjiajie">
+      </div>
+      <div class="p-4">
+        <h3 class="font-normal tracking-wide">Zhangjiajie</h3>
+        <p class="text-xs text-warm-500 tracking-wider mt-1">Peaks &amp; Forests</p>
+      </div>
+    </div>
+
+    <div class="reveal bg-warm-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-500">
+      <div class="aspect-[16/10] overflow-hidden bg-warm-100">
+        <img src="where we can help/yunnan.png" class="w-full h-full object-cover" alt="Yunnan">
+      </div>
+      <div class="p-4">
+        <h3 class="font-normal tracking-wide">Yunnan</h3>
+        <p class="text-xs text-warm-500 tracking-wider mt-1">Villages &amp; Slow Travel</p>
+      </div>
+    </div>
+
+    <div class="reveal bg-warm-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-500">
+      <div class="aspect-[16/10] overflow-hidden bg-warm-100">
+        <img src="where we can help/shenzhen.png" class="w-full h-full object-cover" alt="Shenzhen">
+      </div>
+      <div class="p-4">
+        <h3 class="font-normal tracking-wide">Shenzhen</h3>
+        <p class="text-xs text-warm-500 tracking-wider mt-1">Design &amp; Coast</p>
+      </div>
+    </div>
+
+    <div class="reveal bg-warm-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-500">
+      <div class="aspect-[16/10] overflow-hidden bg-warm-100">
+        <img src="where we can help/western-sichuan.png" class="w-full h-full object-cover" alt="Western Sichuan">
+      </div>
+      <div class="p-4">
+        <h3 class="font-normal tracking-wide">Western Sichuan</h3>
+        <p class="text-xs text-warm-500 tracking-wider mt-1">Mountains &amp; Villages</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURE STRIP -->
+<section class="border-y border-warm-200 bg-warm-100/60">
+  <div class="max-w-5xl mx-auto px-6 py-5 md:py-6 grid grid-cols-2 md:grid-cols-4 gap-5 text-center">
+    <div class="text-warm-600">
+      <p class="text-sm tracking-wider">Local access</p>
+    </div>
+    <div class="text-warm-600">
+      <p class="text-sm tracking-wider">Private planning</p>
+    </div>
+    <div class="text-warm-600">
+      <p class="text-sm tracking-wider">English-friendly support</p>
+    </div>
+    <div class="text-warm-600">
+      <p class="text-sm tracking-wider">Flexible experiences</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="max-w-4xl mx-auto px-6 pt-14 pb-24 md:pt-16 md:pb-32">
+  <div class="reveal text-center mb-12">
+    <h2 class="text-3xl md:text-4xl lg:text-5xl font-light tracking-wide mb-4 md:whitespace-nowrap">Plan Your China Experience</h2>
+    <p class="text-warm-500 text-lg font-light tracking-wider">Tell us your dates, cities, and travel style.</p>
+  </div>
+
+  <div class="reveal bg-warm-100 rounded-2xl shadow-sm p-8 md:p-12">
+    <div class="mb-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="rounded-xl bg-warm-50 border border-warm-200 px-5 py-4">
+        <p class="text-xs text-warm-400 tracking-wider mb-1">WeChat</p>
+        <p class="text-warm-700 font-normal tracking-wide">release2323</p>
+      </div>
+      <a href="https://wa.me/8618613032404" target="_blank" rel="noopener" class="rounded-xl bg-warm-50 border border-warm-200 px-5 py-4 hover:bg-warm-100 transition-colors">
+        <p class="text-xs text-warm-400 tracking-wider mb-1">WhatsApp</p>
+        <p class="text-warm-700 font-normal tracking-wide">+86 186 1303 2404</p>
+      </a>
+    </div>
+    <form class="space-y-6">
+      <div>
+        <label class="block text-sm text-warm-600 tracking-wider mb-2">Name</label>
+        <input type="text" class="w-full border border-warm-200 rounded-lg px-4 py-3 text-warm-800 bg-warm-50 focus:outline-none focus:border-warm-400 transition-colors" placeholder="Your name">
+      </div>
+      <div>
+        <label class="block text-sm text-warm-600 tracking-wider mb-2">Email / WhatsApp</label>
+        <input type="text" class="w-full border border-warm-200 rounded-lg px-4 py-3 text-warm-800 bg-warm-50 focus:outline-none focus:border-warm-400 transition-colors" placeholder="your@email.com or +00 000 000 0000">
+      </div>
+      <div>
+        <label class="block text-sm text-warm-600 tracking-wider mb-2">Travel dates</label>
+        <input type="text" class="w-full border border-warm-200 rounded-lg px-4 py-3 text-warm-800 bg-warm-50 focus:outline-none focus:border-warm-400 transition-colors" placeholder="e.g. October 2026, flexible">
+      </div>
+      <div>
+        <label class="block text-sm text-warm-600 tracking-wider mb-2">Message</label>
+        <textarea rows="4" class="w-full border border-warm-200 rounded-lg px-4 py-3 text-warm-800 bg-warm-50 focus:outline-none focus:border-warm-400 transition-colors resize-none" placeholder="Tell us about your travel style, interests, group size..."></textarea>
+      </div>
+      <button type="submit" class="w-full py-4 bg-[#8A8F65] text-warm-50 text-sm tracking-widest uppercase hover:bg-[#A8753E] transition-colors duration-500 rounded-lg">
+        Send Inquiry
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-warm-200 py-12 text-center">
+  <p class="text-sm text-warm-400 tracking-wide">Lived in China</p>
+  <p class="text-xs text-warm-400/60 tracking-wider mt-2">Private &middot; Local &middot; English-friendly</p>
+</footer>
+
+<script>
+(function() {
+  var menuBtn = document.getElementById('menu-btn');
+  var mobileMenu = document.getElementById('mobile-menu');
+  var iconOpen = document.getElementById('menu-icon-open');
+  var iconClose = document.getElementById('menu-icon-close');
+
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+  }
+
+  var heroSlides = document.querySelectorAll('.hero-slide');
+  var heroIndex = 0;
+  if (heroSlides.length > 1) {
+    setInterval(function() {
+      heroSlides[heroIndex].classList.remove('active');
+      heroIndex = (heroIndex + 1) % heroSlides.length;
+      heroSlides[heroIndex].classList.add('active');
+    }, 5000);
+  }
+
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 50) {
+      nav.classList.add('bg-warm-900/90', 'backdrop-blur-sm');
+    } else {
+      nav.classList.remove('bg-warm-900/90', 'backdrop-blur-sm');
+    }
+  });
+
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(function(el) {
+    revealObserver.observe(el);
+  });
+})();
+</script>
+
+  <script src="site-i18n.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
